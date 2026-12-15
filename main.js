@@ -2,6 +2,16 @@ import "./style.css";
 import products from "./data.json";
 
 const productsGrid = document.querySelector("#products-grid");
+const totalQuantityEl = document.querySelector("#total-quantity");
+let totalQuantityValue = 0;
+totalQuantityEl.textContent = totalQuantityValue;
+const cartEmptyState = document.querySelector("#cart-empty-state");
+const cartItemsEl = document.querySelector("#cart-items");
+const cartItemTemplate = document.querySelector("#cart-item-template");
+const cartSummaryEl = document.querySelector("#cart-summary");
+const orderTotalEl = document.querySelector("#order-total");
+let orderTotalValue = 0;
+orderTotalEl.textContent = orderTotalValue;
 
 const tw = (classes) => classes;
 
@@ -10,7 +20,7 @@ const sharedClasses = tw(
 );
 
 const addToCartClasses = tw(
-  "cursor-pointer bg-white px-8 text-rose-900-clr transition-[border-color,color] duration-400 ease-in-out hover:border-red-clr hover:text-red-clr focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr focus-visible:outline-dashed",
+  "cursor-pointer bg-white px-8 text-rose-900-clr transition-[border-color,color] duration-400 ease-in-out hover:border-red-clr hover:text-red-clr focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr",
 );
 
 const quantityControlsClasses = tw(
@@ -40,6 +50,14 @@ for (let i = 0; i < products.length; i++) {
   let quantityValue = 0;
 
   const cartIcon = document.createElement("img");
+
+  const cartItemClone = cartItemTemplate.content.cloneNode(true);
+  const cartItemEl = cartItemClone.firstElementChild;
+
+  const itemQuantityEl = cartItemEl.querySelector(".item-quantitiy");
+  const itemSubtotalEl = cartItemEl.querySelector(".item-subtotal");
+
+  const removeBtn = cartItemEl.querySelector(".remove-btn");
 
   productsGrid.appendChild(productCard);
   productCard.append(imgWrapper, category, name, price);
@@ -91,6 +109,11 @@ for (let i = 0; i < products.length; i++) {
   price.textContent = "$" + products[i].price.toFixed(2);
   price.className = tw("mt-1 block font-semibold text-red-clr");
 
+  cartItemEl.querySelector("h3").textContent = products[i].name;
+  cartItemEl.querySelector(".unit-price").textContent =
+    "@ $" + products[i].price.toFixed(2);
+  removeBtn.ariaLabel = "Remove " + products[i].name + " from cart";
+
   addToCartBtn.addEventListener("click", () => {
     quantityValue = 1;
     quantityEl.textContent = quantityValue;
@@ -98,19 +121,69 @@ for (let i = 0; i < products.length; i++) {
     quantityControls.className = `${sharedClasses} ${quantityControlsClasses}`;
     quantityControls.append(minusBtn, quantityEl, plusBtn);
     img.classList.add(tw("border-2"), tw("border-red-clr"));
+    totalQuantityValue++;
+    totalQuantityEl.textContent = totalQuantityValue;
+    cartEmptyState.hidden = true;
+    cartItemsEl.hidden = false;
+    cartItemsEl.append(cartItemEl);
+    itemQuantityEl.textContent = quantityValue + "x";
+    itemSubtotalEl.textContent =
+      "$" + (quantityValue * products[i].price).toFixed(2);
+    cartSummaryEl.hidden = false;
+    orderTotalValue += products[i].price;
+    orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
   });
 
   plusBtn.addEventListener("click", () => {
     quantityValue++;
     quantityEl.textContent = quantityValue;
+    totalQuantityValue++;
+    totalQuantityEl.textContent = totalQuantityValue;
+    itemQuantityEl.textContent = quantityValue + "x";
+    itemSubtotalEl.textContent =
+      "$" + (quantityValue * products[i].price).toFixed(2);
+
+    orderTotalValue += products[i].price;
+    orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
   });
   minusBtn.addEventListener("click", () => {
     if (quantityValue > 1) {
       quantityValue--;
       quantityEl.textContent = quantityValue;
+      itemQuantityEl.textContent = quantityValue + "x";
+      itemSubtotalEl.textContent =
+        "$" + (quantityValue * products[i].price).toFixed(2);
     } else {
       quantityControls.replaceWith(addToCartBtn);
       img.classList.remove(tw("border-2"), tw("border-red-clr"));
+      quantityValue = 0;
+      cartItemEl.remove();
+
+      if (totalQuantityValue === 1) {
+        cartEmptyState.hidden = false;
+        cartItemsEl.hidden = true;
+        cartSummaryEl.hidden = true;
+      }
+    }
+    totalQuantityValue--;
+    totalQuantityEl.textContent = totalQuantityValue;
+
+    orderTotalValue -= products[i].price;
+    orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
+  });
+  removeBtn.addEventListener("click", () => {
+    cartItemEl.remove();
+    totalQuantityValue = totalQuantityValue - quantityValue;
+    totalQuantityEl.textContent = totalQuantityValue;
+    orderTotalValue -= products[i].price * quantityValue;
+    orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
+    quantityValue = 0;
+    quantityControls.replaceWith(addToCartBtn);
+    img.classList.remove(tw("border-2"), tw("border-red-clr"));
+    if (totalQuantityValue === 0) {
+      cartEmptyState.hidden = false;
+      cartItemsEl.hidden = true;
+      cartSummaryEl.hidden = true;
     }
   });
 }

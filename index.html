@@ -32,14 +32,69 @@
       </section>
 
       <section
-        class="rounded-xl bg-white p-6 xl:w-96 xl:shrink-0 xl:self-start"
+        class="flex flex-col gap-6 rounded-xl bg-white p-6 xl:w-96 xl:shrink-0 xl:self-start"
       >
-        <h2 class="text-2xl font-bold text-red-clr">Your Cart (0)</h2>
-        <div class="mt-6 flex flex-col items-center gap-4 py-4">
+        <h2 class="text-2xl font-bold text-red-clr">
+          Your Cart (<span id="total-quantity"></span>)
+        </h2>
+        <div
+          id="cart-empty-state"
+          class="flex flex-col items-center gap-4 py-4"
+        >
           <img src="./assets/images/illustration-empty-cart.svg" alt="" />
           <p class="text-sm font-semibold text-rose-500-clr">
             Your added items will appear here
           </p>
+        </div>
+        <div id="cart-items" class="space-y-4" hidden>
+          <template id="cart-item-template"
+            ><div
+              class="flex items-center justify-between border-b border-b-rose-100-clr pb-4"
+            >
+              <div>
+                <h3 class="text-sm font-semibold text-rose-900-clr"></h3>
+                <div class="mt-2 flex gap-2 text-sm">
+                  <span class="item-quantitiy font-semibold text-red-clr"></span
+                  ><span class="unit-price text-rose-500-clr"></span
+                  ><span
+                    class="- item-subtotal font-semibold text-rose-500-clr"
+                  ></span>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label=""
+                class="remove-btn grid h-5 w-5 cursor-pointer place-items-center rounded-full border border-rose-400-clr text-rose-400-clr transition-[border-color,color] duration-300 ease-in-out hover:border-rose-900-clr hover:text-rose-900-clr focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-red-clr"
+              >
+                <span
+                  class="size-2.5 bg-current mask-[url(./assets/images/icon-remove-item.svg)] mask-contain mask-center mask-no-repeat"
+                ></span>
+              </button></div
+          ></template>
+        </div>
+        <div
+          id="cart-summary"
+          class="flex flex-col gap-6 text-sm text-rose-900-clr"
+          hidden
+        >
+          <div class="flex items-center justify-between">
+            Order Total<span id="order-total" class="text-2xl font-bold"></span>
+          </div>
+          <div
+            class="flex items-center justify-center gap-2 rounded-lg bg-rose-50-clr p-4"
+          >
+            <img src="./assets/images/icon-carbon-neutral.svg" alt="" />
+            <p>
+              This is a
+              <span class="font-semibold">carbon-neutral</span> delivery
+            </p>
+          </div>
+          <button
+            type="button"
+            class="cursor-pointer rounded-4xl bg-red-clr py-3.5 text-base font-semibold text-white outline-offset-3 outline-red-clr transition-[background-color] duration-300 ease-in-out hover:bg-[color-mix(in_srgb,var(--color-red-clr)_75%,black)] focus-visible:outline-3"
+          >
+            Confirm Order
+          </button>
         </div>
       </section>
     </main>

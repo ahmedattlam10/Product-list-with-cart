@@ -8,7 +8,11 @@
   --color-rose-400-clr: hsl(7, 20%, 60%);
   --color-rose-300-clr: hsl(14, 25%, 72%);
   --color-rose-100-clr: hsl(13, 31%, 94%);
-  --color-rose-50: hsl(20, 50%, 98%);
+  --color-rose-50-clr: hsl(20, 50%, 98%);
   --color-red-clr: hsl(14, 86%, 42%);
   --color-green-clr: hsl(159, 69%, 38%);
+}
+
+a {
+  background-image: url(./assets/images/icon-remove-item.svg);
 }
