@@ -22,7 +22,7 @@
   <body
     class="min-h-screen bg-rose-100-clr p-5 font-red-hat-text md:p-10 xl:p-22"
   >
-    <main class="flex flex-col items-stretch gap-8 xl:flex-row">
+    <main class="flex flex-col gap-8 xl:flex-row">
       <section class="xl:flex-1">
         <h1 class="text-[2.5rem] font-bold text-rose-900-clr">Desserts</h1>
         <div
@@ -34,7 +34,11 @@
       <section
         class="flex flex-col gap-6 rounded-xl bg-white p-6 xl:w-96 xl:shrink-0 xl:self-start"
       >
-        <h2 class="text-2xl font-bold text-red-clr">
+        <h2
+          aria-live="polite"
+          aria-atomic="true"
+          class="text-2xl font-bold text-red-clr"
+        >
           Your Cart (<span id="total-quantity"></span>)
         </h2>
         <div
@@ -46,9 +50,9 @@
             Your added items will appear here
           </p>
         </div>
-        <div id="cart-items" class="space-y-4" hidden>
+        <ul id="cart-items" role="list" class="space-y-4" hidden>
           <template id="cart-item-template"
-            ><div
+            ><li
               class="flex items-center justify-between border-b border-b-rose-100-clr pb-4"
             >
               <div>
@@ -57,21 +61,20 @@
                   <span class="item-quantity font-semibold text-red-clr"></span
                   ><span class="unit-price text-rose-500-clr"></span
                   ><span
-                    class="- item-subtotal font-semibold text-rose-500-clr"
+                    class="item-subtotal font-semibold text-rose-500-clr"
                   ></span>
                 </div>
               </div>
               <button
                 type="button"
-                aria-label=""
-                class="remove-btn grid h-5 w-5 cursor-pointer place-items-center rounded-full border border-rose-400-clr text-rose-400-clr transition-[border-color,color] duration-300 ease-in-out hover:border-rose-900-clr hover:text-rose-900-clr focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-red-clr"
+                class="remove-btn grid size-5 cursor-pointer place-items-center rounded-full border border-rose-400-clr text-rose-400-clr transition-[border-color,color] duration-300 ease-in-out hover:border-rose-900-clr hover:text-rose-900-clr focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-red-clr"
               >
                 <span
                   class="size-2.5 bg-current mask-[url(./assets/images/icon-remove-item.svg)] mask-contain mask-center mask-no-repeat"
                 ></span>
-              </button></div
+              </button></li
           ></template>
-        </div>
+        </ul>
         <div
           id="cart-summary"
           class="flex flex-col gap-6 text-sm text-rose-900-clr"
@@ -89,10 +92,7 @@
               <span class="font-semibold">carbon-neutral</span> delivery
             </p>
           </div>
-          <button
-            type="button"
-            class="cursor-pointer rounded-4xl bg-red-clr py-3.5 text-base font-semibold text-white transition-[background-color] duration-300 ease-in-out hover:bg-[color-mix(in_srgb,var(--color-red-clr)_75%,black)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr"
-          >
+          <button id="confirm-order-btn" type="button" class="text-base">
             Confirm Order
           </button>
         </div>
@@ -115,31 +115,29 @@
       </h2>
       <p class="text-rose-500-clr">We hope you enjoy your food!</p>
       <div class="mt-8 flex flex-col rounded-md bg-rose-50-clr p-6">
-        <div id="order-items">
+        <ul id="order-items" role="list">
           <template id="order-item-template"
-            ><div
-              class="mb-4 flex items-center justify-between border-b border-rose-100-clr pb-4"
+            ><li
+              class="mb-4 flex items-center justify-between border-b border-b-rose-100-clr pb-4"
             >
               <div class="flex gap-4">
                 <img alt="" class="size-12 rounded-md" />
                 <div>
                   <h3 class="text-sm font-semibold text-rose-900-clr"></h3>
-                  <div class="mt-2 flex items-center gap-2">
+                  <div class="mt-2 flex items-center gap-2 text-sm">
                     <span
-                      class="order-quantity text-sm font-semibold text-red-clr"
+                      class="order-quantity font-semibold text-red-clr"
                     ></span
-                    ><span
-                      class="order-unit-price text-sm text-rose-500-clr"
-                    ></span>
+                    ><span class="order-unit-price text-rose-500-clr"></span>
                   </div>
                 </div>
               </div>
               <span
                 class="order-subtotal-price font-semibold text-rose-900-clr"
               ></span>
-            </div>
+            </li>
           </template>
-        </div>
+        </ul>
 
         <div class="mt-2 flex items-center justify-between text-rose-900-clr">
           Order Total<span
@@ -147,10 +145,7 @@
           ></span>
         </div>
       </div>
-      <button
-        type="button"
-        class="mt-8 w-full cursor-pointer rounded-4xl bg-red-clr py-3.5 font-semibold text-white transition-[background-color] duration-300 ease-in-out hover:bg-[color-mix(in_srgb,var(--color-red-clr)_75%,black)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr"
-      >
+      <button id="start-new-order-btn" type="button" class="mt-8 w-full">
         Start New Order
       </button>
     </dialog>

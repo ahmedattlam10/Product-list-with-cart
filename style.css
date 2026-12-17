@@ -13,6 +13,7 @@
   --color-green-clr: hsl(159, 69%, 38%);
 }
 
-a {
-  background-image: url(./assets/images/icon-remove-item.svg);
+#confirm-order-btn,
+#start-new-order-btn {
+  @apply cursor-pointer rounded-4xl bg-red-clr py-3.5 font-semibold text-white transition-[background-color] duration-300 ease-in-out hover:bg-[color-mix(in_srgb,var(--color-red-clr)_75%,black)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr;
 }
