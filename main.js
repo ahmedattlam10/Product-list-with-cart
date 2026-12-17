@@ -12,6 +12,15 @@ const cartSummaryEl = document.querySelector("#cart-summary");
 const orderTotalEl = document.querySelector("#order-total");
 let orderTotalValue = 0;
 orderTotalEl.textContent = orderTotalValue;
+const confirmOrderBtn = cartSummaryEl.querySelector("button");
+const orderConfirmationDialog = document.querySelector("#order-confirmation");
+const productQuantities = new Array(products.length).fill(0);
+const orderItemsEl = document.querySelector("#order-items");
+const orderItemTemplate = document.querySelector("#order-item-template");
+const confirmedOrderTotalEl = document.querySelector(".confirmed-order-total");
+confirmedOrderTotalEl.textContent = orderTotalValue;
+const startNewOrderBtn = orderConfirmationDialog.querySelector("button");
+const productControls = [];
 
 const tw = (classes) => classes;
 
@@ -47,14 +56,13 @@ for (let i = 0; i < products.length; i++) {
   const minusBtn = document.createElement("button");
   const plusBtn = document.createElement("button");
   const quantityEl = document.createElement("span");
-  let quantityValue = 0;
 
   const cartIcon = document.createElement("img");
 
   const cartItemClone = cartItemTemplate.content.cloneNode(true);
   const cartItemEl = cartItemClone.firstElementChild;
 
-  const itemQuantityEl = cartItemEl.querySelector(".item-quantitiy");
+  const itemQuantityEl = cartItemEl.querySelector(".item-quantity");
   const itemSubtotalEl = cartItemEl.querySelector(".item-subtotal");
 
   const removeBtn = cartItemEl.querySelector(".remove-btn");
@@ -98,7 +106,7 @@ for (let i = 0; i < products.length; i++) {
   );
   plusBtn.ariaLabel = "Increase quantity";
   plusBtn.type = "button";
-  quantityEl.textContent = quantityValue;
+  quantityEl.textContent = productQuantities[i];
 
   category.textContent = products[i].category;
   category.className = tw("mt-10 block text-sm text-rose-500-clr");
@@ -114,9 +122,15 @@ for (let i = 0; i < products.length; i++) {
     "@ $" + products[i].price.toFixed(2);
   removeBtn.ariaLabel = "Remove " + products[i].name + " from cart";
 
+  productControls.push({
+    img,
+    addToCartBtn,
+    quantityControls,
+  });
+
   addToCartBtn.addEventListener("click", () => {
-    quantityValue = 1;
-    quantityEl.textContent = quantityValue;
+    productQuantities[i] = 1;
+    quantityEl.textContent = productQuantities[i];
     addToCartBtn.replaceWith(quantityControls);
     quantityControls.className = `${sharedClasses} ${quantityControlsClasses}`;
     quantityControls.append(minusBtn, quantityEl, plusBtn);
@@ -126,37 +140,37 @@ for (let i = 0; i < products.length; i++) {
     cartEmptyState.hidden = true;
     cartItemsEl.hidden = false;
     cartItemsEl.append(cartItemEl);
-    itemQuantityEl.textContent = quantityValue + "x";
+    itemQuantityEl.textContent = productQuantities[i] + "x";
     itemSubtotalEl.textContent =
-      "$" + (quantityValue * products[i].price).toFixed(2);
+      "$" + (productQuantities[i] * products[i].price).toFixed(2);
     cartSummaryEl.hidden = false;
     orderTotalValue += products[i].price;
     orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
   });
 
   plusBtn.addEventListener("click", () => {
-    quantityValue++;
-    quantityEl.textContent = quantityValue;
+    productQuantities[i]++;
+    quantityEl.textContent = productQuantities[i];
     totalQuantityValue++;
     totalQuantityEl.textContent = totalQuantityValue;
-    itemQuantityEl.textContent = quantityValue + "x";
+    itemQuantityEl.textContent = productQuantities[i] + "x";
     itemSubtotalEl.textContent =
-      "$" + (quantityValue * products[i].price).toFixed(2);
+      "$" + (productQuantities[i] * products[i].price).toFixed(2);
 
     orderTotalValue += products[i].price;
     orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
   });
   minusBtn.addEventListener("click", () => {
-    if (quantityValue > 1) {
-      quantityValue--;
-      quantityEl.textContent = quantityValue;
-      itemQuantityEl.textContent = quantityValue + "x";
+    if (productQuantities[i] > 1) {
+      productQuantities[i]--;
+      quantityEl.textContent = productQuantities[i];
+      itemQuantityEl.textContent = productQuantities[i] + "x";
       itemSubtotalEl.textContent =
-        "$" + (quantityValue * products[i].price).toFixed(2);
+        "$" + (productQuantities[i] * products[i].price).toFixed(2);
     } else {
       quantityControls.replaceWith(addToCartBtn);
       img.classList.remove(tw("border-2"), tw("border-red-clr"));
-      quantityValue = 0;
+      productQuantities[i] = 0;
       cartItemEl.remove();
 
       if (totalQuantityValue === 1) {
@@ -173,11 +187,11 @@ for (let i = 0; i < products.length; i++) {
   });
   removeBtn.addEventListener("click", () => {
     cartItemEl.remove();
-    totalQuantityValue = totalQuantityValue - quantityValue;
+    totalQuantityValue = totalQuantityValue - productQuantities[i];
     totalQuantityEl.textContent = totalQuantityValue;
-    orderTotalValue -= products[i].price * quantityValue;
+    orderTotalValue -= products[i].price * productQuantities[i];
     orderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
-    quantityValue = 0;
+    productQuantities[i] = 0;
     quantityControls.replaceWith(addToCartBtn);
     img.classList.remove(tw("border-2"), tw("border-red-clr"));
     if (totalQuantityValue === 0) {
@@ -187,3 +201,40 @@ for (let i = 0; i < products.length; i++) {
     }
   });
 }
+
+confirmOrderBtn.addEventListener("click", () => {
+  orderItemsEl.replaceChildren(orderItemTemplate);
+  for (let i = 0; i < products.length; i++) {
+    if (productQuantities[i]) {
+      const orderItemClone = orderItemTemplate.content.cloneNode(true);
+      const orderItemEl = orderItemClone.firstElementChild;
+      orderItemsEl.appendChild(orderItemEl);
+      orderItemEl.querySelector("img").src = products[i].image.thumbnail;
+      orderItemEl.querySelector("h3").textContent = products[i].name;
+      orderItemEl.querySelector(".order-unit-price").textContent =
+        "@ $" + products[i].price.toFixed(2);
+      orderItemEl.querySelector(".order-quantity").textContent =
+        productQuantities[i] + "x";
+      orderItemEl.querySelector(".order-subtotal-price").textContent =
+        "$" + (products[i].price * productQuantities[i]).toFixed(2);
+    }
+  }
+  confirmedOrderTotalEl.textContent = "$" + orderTotalValue.toFixed(2);
+  orderConfirmationDialog.showModal();
+});
+
+startNewOrderBtn.addEventListener("click", () => {
+  orderConfirmationDialog.close();
+  cartEmptyState.hidden = false;
+  cartItemsEl.hidden = true;
+  cartItemsEl.replaceChildren(cartItemTemplate);
+  cartSummaryEl.hidden = true;
+  totalQuantityValue = 0;
+  totalQuantityEl.textContent = totalQuantityValue;
+  orderTotalValue = 0;
+  productQuantities.fill(0);
+  productControls.forEach((e) => {
+    e.img.classList.remove(tw("border-2"), tw("border-red-clr"));
+    e.quantityControls.replaceWith(e.addToCartBtn);
+  });
+});
