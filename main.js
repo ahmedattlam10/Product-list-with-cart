@@ -89,7 +89,7 @@ function createProductCard(product) {
   addToCartBtn.type = "button";
   addToCartBtn.ariaLabel = `Add to Cart: ${product.name}`;
   addToCartBtn.className = `${sharedControlClasses} ${addToCartClasses}`;
-  addToCartIcon.src = "./assets/images/icon-add-to-cart.svg";
+  addToCartIcon.src = "/assets/images/icon-add-to-cart.svg";
   addToCartIcon.alt = "";
 
   categoryEl.textContent = product.category;
@@ -117,14 +117,14 @@ function createQuantityControls(productQuantity, productName) {
   plusBtn.appendChild(plusIcon);
 
   minusIcon.className = tw(
-    `${minusPlusIconsSharedClasses} mask-[url('./assets/images/icon-decrement-quantity.svg')]`,
+    `${minusPlusIconsSharedClasses} mask-[url('/assets/images/icon-decrement-quantity.svg')]`,
   );
   minusBtn.className = minusPlusBtnsClasses;
   minusBtn.ariaLabel = `Decrease quantity for ${productName}`;
   minusBtn.type = "button";
 
   plusIcon.className = tw(
-    `${minusPlusIconsSharedClasses} mask-[url('./assets/images/icon-increment-quantity.svg')]`,
+    `${minusPlusIconsSharedClasses} mask-[url('/assets/images/icon-increment-quantity.svg')]`,
   );
   plusBtn.className = minusPlusBtnsClasses;
   plusBtn.ariaLabel = `Increase quantity for ${productName}`;
