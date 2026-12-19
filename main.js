@@ -87,6 +87,7 @@ function createProductCard(product) {
   productImgEl.className = tw("w-full overflow-hidden rounded-xl");
 
   addToCartBtn.type = "button";
+  addToCartBtn.ariaLabel = `Add to Cart: ${product.name}`;
   addToCartBtn.className = `${sharedControlClasses} ${addToCartClasses}`;
   addToCartIcon.src = "./assets/images/icon-add-to-cart.svg";
   addToCartIcon.alt = "";
@@ -103,7 +104,7 @@ function createProductCard(product) {
   return { productCardEl, addToCartBtn, productImgEl };
 }
 
-function createQuantityControls(productQuantity) {
+function createQuantityControls(productQuantity, productName) {
   const quantityControlsEl = document.createElement("div");
   const minusIcon = document.createElement("span");
   const plusIcon = document.createElement("span");
@@ -119,14 +120,14 @@ function createQuantityControls(productQuantity) {
     `${minusPlusIconsSharedClasses} mask-[url('./assets/images/icon-decrement-quantity.svg')]`,
   );
   minusBtn.className = minusPlusBtnsClasses;
-  minusBtn.ariaLabel = "Decrease quantity";
+  minusBtn.ariaLabel = `Decrease quantity for ${productName}`;
   minusBtn.type = "button";
 
   plusIcon.className = tw(
     `${minusPlusIconsSharedClasses} mask-[url('./assets/images/icon-increment-quantity.svg')]`,
   );
   plusBtn.className = minusPlusBtnsClasses;
-  plusBtn.ariaLabel = "Increase quantity";
+  plusBtn.ariaLabel = `Increase quantity for ${productName}`;
   plusBtn.type = "button";
 
   quantityEl.textContent = productQuantity;
@@ -203,7 +204,7 @@ for (let i = 0; i < products.length; i++) {
     products[i],
   );
   const { quantityControlsEl, minusBtn, plusBtn, quantityEl } =
-    createQuantityControls(productQuantities[i]);
+    createQuantityControls(productQuantities[i], products[i].name);
   const { cartItemEl, itemQuantityEl, itemSubtotalEl, removeBtn } =
     createCartItem(products[i]);
 
@@ -222,6 +223,7 @@ for (let i = 0; i < products.length; i++) {
     cartItemEl.remove();
     productImgEl.classList.remove(tw("border-2"), tw("border-red-clr"));
     quantityControlsEl.replaceWith(addToCartBtn);
+    addToCartBtn.focus();
   }
 
   productControls.push({
@@ -235,6 +237,7 @@ for (let i = 0; i < products.length; i++) {
     updateProductDisplay();
     updateTotalOrderDisplay();
     addToCartBtn.replaceWith(quantityControlsEl);
+    plusBtn.focus();
     productImgEl.classList.add(tw("border-2"), tw("border-red-clr"));
     cartItemsEl.append(cartItemEl);
     updateCartState();
@@ -289,4 +292,5 @@ startNewOrderBtn.addEventListener("click", () => {
     productControl.img.classList.remove(tw("border-2"), tw("border-red-clr"));
     productControl.quantityControlsEl.replaceWith(productControl.addToCartBtn);
   });
+  productControls[0].addToCartBtn.focus();
 });
