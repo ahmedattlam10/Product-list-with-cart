@@ -43,7 +43,7 @@ const sharedControlClasses = tw(
   "absolute bottom-0 left-1/2 flex w-42 -translate-x-1/2 translate-y-1/2 items-center gap-1 rounded-4xl border border-rose-400-clr py-3 text-sm font-semibold",
 );
 const addToCartClasses = tw(
-  "cursor-pointer bg-white px-8 text-rose-900-clr transition-[border-color,color] duration-400 ease-in-out hover:border-red-clr hover:text-red-clr focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr",
+  "cursor-pointer justify-center bg-white px-4 whitespace-nowrap text-rose-900-clr transition-[border-color,color] duration-400 ease-in-out hover:border-red-clr hover:text-red-clr focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-red-clr",
 );
 const quantityControlsClasses = tw(
   "justify-between bg-red-clr px-4 text-white",
