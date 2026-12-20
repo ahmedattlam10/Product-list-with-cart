@@ -1,25 +1,6 @@
 # Frontend Mentor - Product list with cart solution
 
-This is a solution to the [Product list with cart challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/product-list-with-cart-5MmqLVAp_d). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
-
-## Table of contents
-
-- [Overview](#overview)
-  - [The challenge](#the-challenge)
-  - [Screenshot](#screenshot)
-  - [Links](#links)
-- [My process](#my-process)
-  - [Built with](#built-with)
-  - [What I learned](#what-i-learned)
-  - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
-  - [AI Collaboration](#ai-collaboration)
-- [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
-
-## Overview
+This is a solution to the [Product list with cart challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/product-list-with-cart-5MmqLVAp_d).
 
 ### The challenge
 
@@ -34,22 +15,12 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
-
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it. 
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+![desktop-screenshot](./desktop-screenshot.png)
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
-
-## My process
+- Solution URL: [view solution](https://github.com/ahmedattlam10/Product-list-with-cart)
+- Live Site URL: [view demo](https://product-list-with-cart-eight-gray.vercel.app/)
 
 ### Built with
 
@@ -58,69 +29,44 @@ Then crop/optimize/edit your image however you like, add it to your project, and
 - Flexbox
 - CSS Grid
 - Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
-
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+- Responsive images using `<picture>` and `srcset`
+- Tailwind CSS v4
+- Vanilla JavaScript (ES6+)
+- DOM manipulation
+- JavaScript modules
+- JSON data
+- Client-side state management
+- HTML `<template>` element
+- Native HTML `<dialog>` element
+- Web accessibility (ARIA and keyboard navigation)
+- Vite
+- Vercel
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+This project was larger and more challenging than my previous projects, and it took me more time to complete. A big part of that time was spent learning new concepts, experimenting with different approaches, and improving my code.
 
-To see how you can add code snippets, see below:
+I intentionally chose this challenge to explore new JavaScript concepts that will help me prepare for learning React, while also strengthening the fundamentals I learned in my previous projects.
 
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
-```
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
-```
+Here are some of the key things I learned along the way:
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+- **State Management:** This was my first hands-on experience with managing a shopping cart's state and keeping the UI in sync with it.
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+- **Derived State:** I was introduced to the concept of calculating totals directly from existing state instead of storing them separately.
 
-### Continued development
+- **Dynamic DOM Manipulation:** I improved my skills in creating and updating DOM elements dynamically using JSON data and user interactions.
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+- **HTML Templates:** I used the `<template>` element and `cloneNode()` for the first time to create reusable HTML structures.
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+- **Native Dialog:** This was my first time working with the native HTML `<dialog>` element and its built-in methods.
 
-### Useful resources
+- **Accessibility and Focus Management:** I gained a deeper understanding of keyboard navigation, ARIA labels, and managing focus when replacing interactive elements.
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
+- **Code Organization and Refactoring:** I improved the structure of my code by breaking down complex logic into smaller functions and using more meaningful variable names.
 
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
-
-### AI Collaboration
-
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
-
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
-
-**Note: Delete this note and the content above if you didn't use AI, or replace with your own experience.**
+- **Production Builds and Asset Management:** Fixing missing images in the production build introduced me to Vite's `public` directory and helped me better understand how static assets are handled.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+- Website - [github-profile](https://github.com/ahmedattlam10)
+- Frontend Mentor - [FM-profile](https://www.frontendmentor.io/profile/ahmedattlam10)
